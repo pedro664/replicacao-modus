@@ -1,0 +1,57 @@
+\section{Trabalhos Relacionados}
+\label{sec:related}
+
+\subsection{Detecção não supervisionada de intrusões}
+O Isolation Forest~\cite{liu2008iforest} isola anomalias com árvores de cortes aleatórios, mas
+precisa de um conjunto de treino em lote. As Half-Space Trees~\cite{tan2011hst} levam a mesma ideia
+para fluxos: as árvores são fixas e só as massas mudam, trocadas a cada janela, o que dá custo
+constante por instância e adaptação contínua. O Kitsune~\cite{mirsky2018kitsune} aplica um
+conjunto de \emph{autoencoders} a estatísticas incrementais de pacotes. Ele aprende online, mas
+somente durante um período inicial considerado limpo, e depois apenas pontua; avalia, entre outros,
+ataques de negação de serviço. O \modus~\cite{modus2026} (Seção~\ref{sec:modus}) combina HST,
+ADWIN e limiar MAD, e continua aprendendo depois do aquecimento com as instâncias preditas como
+benignas.
+
+\subsection{Envenenamento de detectores de anomalia}
+Detectores que se retreinam com o tráfego observado são vulneráveis a envenenamento: o atacante
+desloca gradualmente o perfil ``normal'' até que o ataque passe despercebido. O
+ANTIDOTE~\cite{rubinstein2009antidote} mostrou isso para detectores de anomalias de volume baseados
+em PCA e propôs estimadores robustos como defesa. Em DDoS volumétrico nem é preciso um atacante
+sofisticado: o próprio \emph{flood} é tão denso que, se uma fração dele entra no treino, passa a
+dominar a massa do modelo. A defesa usual dos detectores online é treinar só com o que foi predito
+como benigno~\cite{modus2026}; mostramos na Seção~\ref{sec:results} que isso não basta.
+
+\subsection{Armadilhas metodológicas}
+Arp \emph{et al.}~\cite{arp2022dos} catalogam erros recorrentes de aprendizado de máquina em
+segurança. Três deles aparecem neste trabalho: \emph{data snooping} (normalização com estatísticas
+do conjunto inteiro), \emph{label leakage}~\cite{kaufman2012leakage} (informação do rótulo chegando
+ao modelo) e ajuste de hiperparâmetros na base de teste. Sommer e Paxson~\cite{sommer2010outside}
+já alertavam que detectores de anomalia em redes tendem a acertar pelos motivos errados quando a
+avaliação não isola o que o modelo realmente aprendeu. Replicações independentes são o principal
+remédio para esses problemas~\cite{baker2016reproducibility}.
+
+\subsection{Comparação}
+A Tabela~\ref{tab:related} compara os trabalhos pelas propriedades que importam aqui: se operam em
+fluxo, se dispensam rótulos, se continuam aprendendo depois de implantados, se têm defesa contra
+envenenamento e se foram avaliados com DDoS. O \modusp\ é o único que reúne aprendizado contínuo e
+defesa explícita contra envenenamento sem rótulos.
+
+\begin{table}[t]
+\centering
+\caption{Comparação com trabalhos relacionados}
+\label{tab:related}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l*{5}{>{\centering\arraybackslash}p{1.0cm}}@{}}
+\toprule
+Trabalho & Fluxo & Sem rótulos & Aprende após implantar & Defesa contra envenen. & Avalia DDoS \\
+\midrule
+iForest~\cite{liu2008iforest}           & não & sim & não & --- & não \\
+HST~\cite{tan2011hst}                   & sim & sim & sim & não & não \\
+ANTIDOTE~\cite{rubinstein2009antidote}  & não & sim & periódico & PCA robusto & volume \\
+Kitsune~\cite{mirsky2018kitsune}        & sim & sim & não & --- & sim \\
+\modus~\cite{modus2026}                 & sim & sim & sim & treino seletivo & sim \\
+\modusp\ (nosso)              & sim & sim & sim & congelado, teto, janela & sim \\
+\bottomrule
+\end{tabular}
+\end{table}

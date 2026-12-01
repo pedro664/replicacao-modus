@@ -73,27 +73,3 @@ uma fração dos scores de um destino passe de um quantil mais baixo, o que expl
 \emph{flood}; (ii) combinar os scores dos dois modelos em vez de fazer um \emph{ou} lógico entre
 dois limiares; (iii) calibrar o limiar com a teoria de valores extremos sobre a cauda do
 aquecimento, em vez de um quantil empírico. Não testamos nenhum deles.
-
-\subsection{Ameaças à validade}
-\textbf{Ordem do ASEADOS.} A ordem ``temporal'' que usamos é a que reproduz o artigo, e ela vem de
-uma leitura errada das datas. Na ordem cronológica correta, o DDoS ocupa os primeiros 50 mil
-fluxos, e nenhum método que aprende o normal no início do fluxo pode detectá-lo. Os resultados do
-ASEADOS valem para a ordem do artigo, não para a base como foi coletada.
-
-\textbf{Rótulos por pacote.} No CTU-13 o rótulo vem do IP infectado, e no Edge-IIoTset, do arquivo
-de captura. Pacotes legítimos de uma máquina infectada, ou tráfego de fundo dentro de um
-\emph{pcap} de ataque, contam como ataque. Isso limita o recall alcançável e afeta todos os métodos
-igualmente.
-
-\textbf{Uma rodada por base.} Só o ASEADOS foi rodado com três sementes. No CTU-13 e no
-Edge-IIoTset há uma rodada por configuração. Dada a variação de dez pontos entre sementes no
-ASEADOS, diferenças pequenas entre variantes não devem ser interpretadas.
-
-\textbf{Parâmetros a priori.} A configuração \texttt{fixed\_q} e os parâmetros novos foram fixados
-antes das rodadas da Etapa~2, mas por nós, que já conhecíamos as bases da Etapa~1. As rodadas de
-sensibilidade estão identificadas como tal, e o resultado negativo do CTU-13 foi mantido como
-resultado principal para não esconder essa dependência.
-
-\textbf{Bases de laboratório.} As três bases têm ataques longos, intensos e de vetor único, depois
-de um período benigno. Ataques curtos, de baixa taxa ou presentes desde o início não estão
-representados.

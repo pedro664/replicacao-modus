@@ -1,0 +1,43 @@
+\section{Limitações e Ameaças à Validade}
+\label{sec:limitations}
+
+\subsection{Limitações do método}
+\textbf{Limiar.} O \modusp\ separa bem as classes (AUC de 94\% no modelo congelado no ASEADOS e no
+CTU-13), mas a regra de quantil decide mal. No CTU-13 o F1 a priori é 0,01\%: o score do
+\emph{flood} fica milésimos abaixo de $\tau_f$. O resultado depende de onde o quantil cai, e não só
+da qualidade do modelo.
+
+\textbf{Ataques não-DDoS.} O método foi projetado para ataques volumétricos. No ASEADOS com cinco
+classes o F1 sobe de 0,71\% para 31,15\%, mas a taxa de falsos positivos chega a 17,9\%. No
+Edge-IIoTset, ataques web discretos (XSS, SQL \emph{injection}) quase não são detectados.
+
+\textbf{Modelo congelado.} A âncora contra o envenenamento é também um modelo que envelhece. Ele
+não é renovado, e mudanças legítimas e duradouras do tráfego viram falsos positivos. Renová-lo
+exige identificar janelas limpas, o que reintroduz alguma supervisão.
+
+\textbf{Custo.} O modelo congelado dobra o custo de pontuação, e o teto por destino mantém um
+contador por IP de destino a cada segundo.
+
+\subsection{Ameaças à validade}
+\textbf{Ordem do ASEADOS.} A ordem ``temporal'' que usamos é a que reproduz o artigo, e ela vem de
+uma leitura errada das datas. Na ordem cronológica correta, o DDoS ocupa os primeiros 50 mil
+fluxos, e nenhum método que aprende o normal no início do fluxo pode detectá-lo. Os resultados do
+ASEADOS valem para a ordem do artigo, não para a base como foi coletada.
+
+\textbf{Rótulos por pacote.} No CTU-13 o rótulo vem do IP infectado, e no Edge-IIoTset, do arquivo
+de captura. Pacotes legítimos de uma máquina infectada, ou tráfego de fundo dentro de um
+\emph{pcap} de ataque, contam como ataque. Isso limita o recall alcançável e afeta todos os métodos
+igualmente.
+
+\textbf{Uma rodada por base.} Só o ASEADOS foi rodado com três sementes. No CTU-13 e no
+Edge-IIoTset há uma rodada por configuração. Dada a variação de dez pontos entre sementes no
+ASEADOS, diferenças pequenas entre variantes não devem ser interpretadas.
+
+\textbf{Parâmetros a priori.} A configuração \texttt{fixed\_q} e os parâmetros novos foram fixados
+antes das rodadas da Etapa~2, mas por nós, que já conhecíamos as bases da Etapa~1. As rodadas de
+sensibilidade estão identificadas como tal, e o resultado negativo do CTU-13 foi mantido como
+resultado principal para não esconder essa dependência.
+
+\textbf{Bases de laboratório.} As três bases têm ataques longos, intensos e de vetor único, depois
+de um período benigno. Ataques curtos, de baixa taxa ou presentes desde o início não estão
+representados.

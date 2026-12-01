@@ -1,4 +1,4 @@
-\section{Conclusão}
+\section{Conclusões e Trabalhos Futuros}
 \label{sec:conclusion}
 
 Replicamos o \modus\ a partir do texto do artigo e implementamos as melhorias propostas na primeira
@@ -20,7 +20,7 @@ passa a detectar os \emph{floods} TCP e HTTP que o original perdia. No CTU-13 as
 envenenamento de 100\% para 2,41\%, mas o F1 a priori é 0,01\%, porque o score do ataque fica
 milésimos abaixo do limiar. Ataques não-DDoS continuam, em sua maioria, sem detecção.
 
-As limitações apontam os próximos passos. A calibração do limiar sem rótulos é a principal: nas
+\textbf{Trabalhos futuros.} As limitações (Seção~\ref{sec:limitations}) apontam os próximos passos. A calibração do limiar sem rótulos é a principal: nas
 duas bases em que medimos, o modelo congelado separa as classes com AUC de 94\% e a regra de quantil
 desperdiça a separação. A decisão por janela e por destino é o caminho que consideramos mais
 promissor. Faltam ainda a renovação periódica do modelo congelado, a avaliação com mais sementes

@@ -1,4 +1,4 @@
-\section{\modusp: Melhorias Implementadas}
+\section{Arquitetura do Sistema: o \modusp}
 \label{sec:method}
 
 A Etapa~1 propôs quatro melhorias: normalização online, atributos de taxa por janela, aquecimento
@@ -9,6 +9,50 @@ limitação estrutural e apontou três defesas como trabalho futuro. Nesta etapa
 aquecimento adaptativo e as três defesas, e reavaliamos tudo sem vazamento. O conjunto resultante é
 o \modusp. Cada componente é independente e pode ser ligado por uma opção da linha de comando, o
 que permite a ablação da Seção~\ref{sec:results}.
+
+\subsection{Visão geral}
+A Fig.~\ref{fig:arch} mostra os componentes e o caminho de cada instância. O módulo de atributos
+transforma o pacote ou fluxo em seis atributos normalizados de forma causal. O ADWIN acrescenta a
+\emph{flag} de mudança. Dois HST pontuam a instância: o adaptativo, que continua aprendendo, e o
+congelado, construído no fim do aquecimento. O módulo de decisão compara cada score com o seu
+limiar e emite o alarme. Se não houver alarme, o controle de treino aplica o teto por destino e só
+então atualiza o HST adaptativo e a janela de scores do limiar. O relógio do fluxo decide quando a
+referência do HST adaptativo é trocada. No código, os atributos estão em
+\texttt{src/features.py}, o HST em \texttt{src/hst.py}, o laço em \texttt{src/modus\_plus.py} e a
+orquestração das rodadas em \texttt{run.py}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=3mm and 4mm,
+  box/.style={draw, rounded corners=2pt, align=center, font=\scriptsize, minimum height=6mm,
+              inner sep=2pt, text width=2.1cm},
+  hl/.style={box, fill=black!8},
+  arr/.style={-{Stealth[length=1.6mm]}, semithick}]
+\node[box, text width=4.6cm] (in) {Pacote/fluxo $x_t$ no instante $\mathit{ts}_t$};
+\node[hl, text width=4.6cm, below=of in] (feat) {Atributos: 4 originais + taxas, $\log$, Min-Max causal congelado};
+\node[box, text width=4.6cm, below=of feat] (adw) {ADWIN no tamanho $\rightarrow$ \emph{flag}};
+\node[hl, below=5mm of adw, xshift=-1.3cm] (hst) {HST adaptativo (referência por tempo)};
+\node[hl, below=5mm of adw, xshift=1.3cm] (frz) {HST congelado};
+\node[box, below=of hst] (tau) {Limiar MAD $\tau$ sobre $S$};
+\node[hl, below=of frz] (tauf) {Limiar $\tau_f$ (quantil 0,999)};
+\node[box, text width=4.6cm, below=5mm of tau, xshift=1.3cm] (dec) {Decisão: $s>\tau$ \textbf{ou} $s_f>\tau_f$};
+\node[box, below=5mm of dec, xshift=1.3cm] (al) {Alarme (não treina)};
+\node[hl, below=5mm of dec, xshift=-1.3cm] (cap) {Teto de treino por destino};
+\node[hl, right=5mm of frz, text width=1.6cm] (warm) {Aquecimento adaptativo};
+\draw[arr] (in) -- (feat); \draw[arr] (feat) -- (adw);
+\draw[arr] (adw.south) -- ++(0,-2mm) -| (hst.north); \draw[arr] (adw.south) -- ++(0,-2mm) -| (frz.north);
+\draw[arr] (hst) -- (tau); \draw[arr] (frz) -- (tauf);
+\draw[arr] (tau.south) |- ($(dec.north)+(0,2mm)$) -- (dec.north); \draw[arr] (tauf.south) |- ($(dec.north)+(0,2mm)$);
+\draw[arr] (dec.south) -- ++(0,-2mm) -| node[pos=0.75, right, font=\scriptsize]{sim} (al.north);
+\draw[arr] (dec.south) -- ++(0,-2mm) -| node[pos=0.75, left, font=\scriptsize]{não} (cap.north);
+\draw[arr, dashed] (cap.west) -- ++(-3mm,0) |- node[pos=0.25, left, font=\scriptsize]{treina} (hst.west);
+\draw[arr, dashed] (warm.north) |- node[pos=0.75, above, font=\scriptsize]{constrói} (frz.north east);
+\end{tikzpicture}
+\caption{Arquitetura do \modusp. Em cinza, os componentes novos ou alterados em relação ao
+\modus; tracejado, os caminhos de treino.}
+\label{fig:arch}
+\end{figure}
 
 \subsection{HST sem vazamento, com controle da janela}
 \label{sec:hstnp}

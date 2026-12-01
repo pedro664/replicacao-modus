@@ -1,4 +1,4 @@
-\section{Fundamentação e Trabalhos Relacionados}
+\section{Fundamentação Teórica}
 \label{sec:background}
 
 \subsection{Detecção de anomalias em fluxos}
@@ -28,25 +28,8 @@ $\delta$). É o detector de mudança de conceito mais usado em fluxos. Para limi
 z-score modificado de Iglewicz e Hoaglin~\cite{iglewicz1993outliers} marca como \emph{outlier} um
 valor com $0{,}6745\,(s-\tilde{s})/\mathrm{MAD} > 3{,}5$, ou seja, $s > \tilde{s} + 5{,}19\cdot\mathrm{MAD}$.
 
-\subsection{Envenenamento de detectores de anomalia}
-Detectores que se retreinam com o tráfego observado são vulneráveis a envenenamento: o atacante
-desloca gradualmente o perfil ``normal'' até que o ataque passe despercebido. O ANTIDOTE~\cite{rubinstein2009antidote}
-mostrou isso para detectores baseados em PCA e propôs estimadores robustos como defesa. Em DDoS
-volumétrico nem é preciso um atacante sofisticado: o próprio \emph{flood} é tão denso que, se
-uma fração dele entra no treino, passa a dominar a massa do modelo. A defesa comum dos
-detectores online é treinar só com o que foi predito como benigno~\cite{modus2026}; mostramos
-na Seção~\ref{sec:results} que isso não basta.
-
-\subsection{Armadilhas metodológicas}
-Arp \emph{et al.}~\cite{arp2022dos} catalogam erros recorrentes de aprendizado de máquina em
-segurança. Três deles aparecem neste trabalho: \emph{data snooping} (normalização com estatísticas
-do conjunto inteiro), \emph{label leakage}~\cite{kaufman2012leakage} (informação do rótulo chegando
-ao modelo) e ajuste de hiperparâmetros por base de teste. Sommer e Paxson~\cite{sommer2010outside}
-já alertavam que detectores de anomalia em redes tendem a acertar pelos motivos errados quando a
-avaliação não isola o que o modelo realmente aprendeu. Replicações independentes são o principal
-remédio para esses problemas~\cite{baker2016reproducibility}.
-
 \subsection{O método \modus}
+\label{sec:modus}
 O \modus~\cite{modus2026} propõe três fases aplicadas a cada pacote (ou fluxo):
 (a) preparação: ordenação temporal, seleção de quatro atributos (portas de origem e destino,
 protocolo e tamanho) e vetorização;

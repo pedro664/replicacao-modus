@@ -1,5 +1,40 @@
-\section{Metodologia Experimental}
+\section{Metodologia}
 \label{sec:setup}
+
+O estudo seguiu as etapas da Fig.~\ref{fig:flow}. Na Etapa~1, reimplementamos o \modus\ a partir do
+texto do artigo e o comparamos com os números publicados. Ao portar o HST para \texttt{numpy},
+encontramos o vazamento de rótulo e reavaliamos todas as configurações sem ele. Em seguida
+implementamos as melhorias como opções independentes e as medimos com uma configuração única,
+fixada antes das rodadas. Por fim, rodamos a ablação, as sementes, a sensibilidade e o teste com
+ataques não-DDoS. Cada rodada grava configuração, \emph{log}, métricas e scores por instância.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=3.2mm,
+  box/.style={draw, rounded corners=2pt, align=center, font=\scriptsize, minimum width=3.0cm,
+              minimum height=6mm, inner sep=2pt},
+  dec/.style={draw, diamond, aspect=2.2, align=center, font=\scriptsize, inner sep=0pt},
+  arr/.style={-{Stealth[length=1.6mm]}, semithick}]
+\node[box] (a) {Bases públicas: ASEADOS, CTU-13, Edge-IIoTset};
+\node[box, below=of a] (b) {Pré-processamento (ordem, atributos, rótulos)};
+\node[box, below=of b] (c) {Replicação do \modus\ (MOA) e comparação com o artigo};
+\node[dec, below=of c] (d) {Resultado muda com\\ rótulo constante?};
+\node[box, right=7mm of d, minimum width=2.2cm] (e) {HST em \texttt{numpy}\\ validado contra o MOA};
+\node[box, below=of d] (f) {Reavaliação sem rótulo no fluxo};
+\node[box, below=of f] (g) {\modusp: janela em tempo, aquecimento adaptativo, teto, modelo congelado};
+\node[box, below=of g] (h) {Configuração única \texttt{fixed\_q}, fixada a priori};
+\node[box, below=of h] (i) {Ablação, sementes, sensibilidade e ataques não-DDoS};
+\node[box, below=of i] (j) {Métricas: F1, AUC, envenenamento; \emph{logs} e modelos salvos};
+\draw[arr] (a) -- (b); \draw[arr] (b) -- (c); \draw[arr] (c) -- (d);
+\draw[arr] (d) -- node[above=1pt, font=\scriptsize]{sim} (e);
+\draw[arr] (e) |- (f);
+\draw[arr] (d) -- node[left, font=\scriptsize]{não} (f);
+\draw[arr] (f) -- (g); \draw[arr] (g) -- (h); \draw[arr] (h) -- (i); \draw[arr] (i) -- (j);
+\end{tikzpicture}
+\caption{Fluxograma da metodologia do estudo.}
+\label{fig:flow}
+\end{figure}
 
 \subsection{Bases}
 \textbf{ASEADOS-SDN-IoT}~\cite{aseados}: registros de fluxo de uma rede SDN-IoT. Usamos as classes

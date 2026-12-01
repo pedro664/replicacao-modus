@@ -129,8 +129,11 @@ está em `results/<base>/<nome>/metrics.json` -> `config`.
 
 ## Pendências
 
-- Artigo (`paper/`): completo, compila em 10 páginas (`cd paper && tectonic main.tex`). Falta a
-  revisão final dos autores.
+- Artigo (`paper/`): 11 páginas (`cd paper && tectonic -X compile main.tex`), com todas as seções
+  pedidas (Trabalhos Relacionados com tabela, Metodologia com fluxograma, Arquitetura com diagrama,
+  Limitações, Declaração de Uso de IA). Referências conferidas em DOI/editor/arXiv em 30/11/2026.
+- A Declaração de Uso de IA (`paper/sections/ai_statement.tex`) é um rascunho: a equipe deve revisar
+  o artigo inteiro, ajustar a declaração e só então remover a marcação em vermelho.
 
 ## Convenções
 
