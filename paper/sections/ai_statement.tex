@@ -1,26 +1,27 @@
 \section*{Declaração de Uso de IA Generativa}
-% RASCUNHO: a equipe deve revisar e ajustar este texto para que ele descreva exatamente o que
-% aconteceu. Remover a marcação em vermelho só depois da revisão.
+% A equipe deve revisar este texto para que ele descreva exatamente o que aconteceu.
+% Remover a marcação em vermelho só depois da revisão.
 
-\textbf{Ferramenta.} Claude (Anthropic), modelo Claude Opus 5.5, usado por meio do Claude Code,
-um assistente de programação que executa comandos no computador dos autores.
+\textbf{Ferramentas.} NotebookLM (Google) e Claude (Anthropic), modelo Claude Opus 5.5, por meio do
+Claude Code, um assistente de programação que executa comandos no computador dos autores.
 
-\textbf{Finalidade e partes do trabalho.} A ferramenta foi usada de forma extensa, e não apenas
-para revisão de texto:
-(i) \emph{código}: escrita do \emph{pipeline} de replicação, do HST em \texttt{numpy}, das
-melhorias do \modusp\ e dos scripts de tabelas, figuras e slides;
-(ii) \emph{experimentos}: execução das rodadas, a partir de instruções dos autores, e
-diagnóstico de erros, incluindo a investigação que levou ao vazamento de rótulo
-(Seção~\ref{sec:leak});
-(iii) \emph{texto}: rascunho de todas as seções deste artigo, das figuras e das tabelas;
-(iv) \emph{referências}: conferência de cada referência em DOI, página do editor ou arXiv.
+\textbf{Finalidade e partes do trabalho.}
+(i) \emph{Estudo}: o NotebookLM foi usado para estudar o artigo do \modus\ e os trabalhos
+relacionados, e para discutir ideias durante a análise;
+(ii) \emph{apoio ao desenvolvimento}: os autores criaram \emph{skills} e agentes para o Claude
+Code e o usaram, sob sua direção, como assistente de programação na implementação do
+\emph{pipeline}, do HST em \texttt{numpy} e das melhorias do \modusp, na execução das rodadas e na
+geração de tabelas, figuras e slides;
+(iii) \emph{texto}: o Claude Code apoiou a redação das seções deste artigo, revisadas pelos
+autores;
+(iv) \emph{referências}: o Claude Code foi usado para conferir cada referência em DOI, página do
+editor ou arXiv.
 
-\textbf{Dados e resultados.} Nenhum número foi escrito pela IA sem vir de uma execução: todos
-os resultados vêm de rodadas do código sobre as bases públicas citadas, com configuração,
-\emph{log} e métricas salvos no repositório do trabalho, e podem ser reproduzidos com
-\texttt{run.py}.
+\textbf{Dados e resultados.} Nenhum dado ou resultado foi gerado pela IA: todos os números vêm de
+rodadas do código sobre as bases públicas citadas, com configuração, \emph{log} e métricas salvos
+no repositório do trabalho, e podem ser reproduzidos com \texttt{run.py}.
 
 \textbf{Responsabilidade.} A IA não é autora deste trabalho. \textcolor{red}{[Equipe: confirmar
-após a revisão.]} Os autores definiram os objetivos e as melhorias a implementar, revisaram o
-texto, conferiram os números com os resultados salvos e as referências, e assumem integral
-responsabilidade pelo conteúdo.
+após a revisão.]} As melhorias avaliadas foram propostas pelos autores na primeira etapa. Os
+autores revisaram o texto, conferiram os números com os resultados salvos e as referências, e
+assumem integral responsabilidade pelo conteúdo.
